@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>EMG Dashboard</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body { font-family: Inter, Arial, sans-serif; background:#0f1724; color:#e6eef8; margin:0; display:flex; flex-direction:column; align-items:center; padding:18px; }
+    header { width:100%; max-width:1100px; display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+    h1 { margin:0; font-size:20px; color:#7ee3b8; }
+    .controls { display:flex; gap:8px; align-items:center; }
+    button { background:#1f2937; color:#e6eef8; border:1px solid #374151; padding:8px 12px; border-radius:8px; cursor:pointer; }
+    button:active { transform:translateY(1px); }
+    #status { font-size:13px; padding:6px 10px; border-radius:8px; background:#111827; border:1px solid #23303c; }
+    #chartWrap { width:100%; max-width:1100px; background:#071225; padding:16px; border-radius:12px; box-shadow:0 10px 30px rgba(2,6,23,.6); }
+    canvas { width:100% !important; height:320px !important; display:block; }
+    .meta { margin-top:10px; display:flex; justify-content:space-between; gap:12px; color:#b9c6d6; font-size:13px; }
+    .small { font-size:12px; color:#93b0c6; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>EMG Dashboard</h1>
+    <div class="controls">
+      <div id="status">Initializing...</div>
+      <button id="btnReconnect">Reconnect</button>
+      <button id="btnStart">Start Recording</button>
+      <button id="btnStop">Stop Recording</button>
+      <button id="btnSave">Save CSV</button>
+    </div>
+  </header>
+
+  <div id="chartWrap">
+    <canvas id="emgChart"></canvas>
+    <div class="meta">
+      <div><span class="small">Port:</span> <span id="portInfo">—</span></div>
+      <div><span class="small">Mode:</span> <span id="modeInfo">—</span></div>
+      <div><span class="small">RMS Window:</span> <span id="rmsWindow">100</span> samples</div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
